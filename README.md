@@ -35,3 +35,5 @@ Para entrar, use qualquer e-mail com `@` e uma senha com 6 caracteres ou mais.
 - Os dados ficam só em memória e se perdem ao fechar o app.
 - O login é de demonstração e não confere usuário nem senha.
 - Os nomes dos meses no calendário aparecem em inglês.
+- App testado apenas pelo DartPad
+
