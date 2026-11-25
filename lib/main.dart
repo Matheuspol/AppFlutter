@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-
+ 
 class Alimento {
   Alimento(this.nome, this.validade);
 
