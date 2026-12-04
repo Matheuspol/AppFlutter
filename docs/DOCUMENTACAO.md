@@ -1,8 +1,5 @@
 # Documentação do Projeto
 
-Universidade de Passo Fundo · Análise e Desenvolvimento de Sistemas · Desenvolvimento Mobile III
-
-Aluno: _preencher_
 
 ## 1. Descrição da solução
 
@@ -10,7 +7,7 @@ Aluno: _preencher_
 
 **Problema:** alimentos vencem esquecidos na geladeira ou no armário, o que gera desperdício e gasto desnecessário.
 
-**Público-alvo:** pessoas que fazem as compras e organizam os alimentos de casa, como famílias e estudantes que moram sozinhos ou em república.
+**Público-alvo:** pessoas que fazem as compras e organizam os alimentos de casa, como famílias e estudantes que moram sozinhos.
 
 **Principais funcionalidades:**
 
@@ -90,4 +87,4 @@ Os testes automatizados, em `test/alimento_test.dart`, conferem a regra de venci
 - mobile_scanner: https://pub.dev/packages/mobile_scanner
 - shared_preferences: https://pub.dev/packages/shared_preferences
 - http: https://pub.dev/packages/http
-- Uso de inteligência artificial: partes do código e desta documentação foram produzidas com o assistente Claude (Anthropic).
+- Uso de inteligência artificial: partes do código e desta documentação foram produzidas com o Claude.
