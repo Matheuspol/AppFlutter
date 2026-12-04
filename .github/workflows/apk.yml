@@ -1,0 +1,52 @@
+# Testa o app e gera o APK na nuvem, sem precisar instalar o Flutter
+name: Gerar APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+
+      # Só gera a pasta Android se ela ainda não estiver no repositório
+      - name: Preparar a pasta Android
+        run: |
+          if [ ! -d android ]; then
+            flutter create --platforms=android --project-name vence_quando .
+            rm -f test/widget_test.dart
+            MANIFESTO=android/app/src/main/AndroidManifest.xml
+            # O app precisa de internet para consultar a API
+            sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' $MANIFESTO
+            sed -i 's|android:label="vence_quando"|android:label="Vence Quando?"|' $MANIFESTO
+          fi
+
+      # Para incluir no repositório e entregar o projeto completo
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pasta-android
+          path: android/
+          include-hidden-files: true
+
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vence-quando-apk
+          path: build/app/outputs/flutter-apk/app-release.apk

@@ -1,39 +1,42 @@
 # Vence Quando?
 
-App Flutter para controlar a validade dos alimentos.
+App Flutter para controlar a validade dos alimentos, com leitura de código de barras e alertas por cor.
 
+Veja a [documentação do projeto](docs/DOCUMENTACAO.md).
 
-Para entrar, use qualquer e-mail com `@` e uma senha com 6 caracteres ou mais.
+## Como executar
 
+### APK gerado pelo GitHub
 
-## Cores
+1. Envie o projeto para a branch `main`.
+2. Na aba **Actions**, aguarde o fluxo **Gerar APK**.
+3. Baixe `vence-quando-apk`, extraia e instale no celular Android.
+
+### Com o Flutter instalado
+
+```
+flutter pub get
+flutter run
+```
+
+Se o projeto ainda não tiver a pasta `android`:
+
+1. Execute `flutter create --platforms=android --project-name vence_quando .`
+2. Apague o exemplo `test/widget_test.dart`.
+3. Em `android/app/src/main/AndroidManifest.xml`, antes de `<application`, adicione:
+
+```
+<uses-permission android:name="android.permission.INTERNET"/>
+```
+
+Testes: `flutter test`
+
+## Como usar
+
+Entre com um e-mail que tenha `@` e uma senha de 6 caracteres ou mais (login de demonstração). Toque em **+** para cadastrar e arraste um alimento para a esquerda para excluir.
 
 | Cor | Situação |
 |---|---|
 | Vermelho | Já venceu |
 | Laranja | Vence entre hoje e daqui a 3 dias |
 | Verde | Vence daqui a mais de 3 dias |
-
-
-## Onde está cada conceito (em `lib/main.dart`)
-
-| Conceito | Onde procurar |
-|---|---|
-| Validação de formulário | `validator` e `_formKey.currentState!.validate()` |
-| Estilo único para todas as telas | `ThemeData`, na classe `MyApp` |
-| Desenho da geladeira | `LogoGeladeira`, com `Stack` e `Container` |
-| Troca de login para a lista | `Navigator.pushReplacement` em `_entrar` |
-| Ir ao formulário e receber o resultado | `Navigator.push` em `_adicionar` e `Navigator.pop` em `_salvar` |
-| Atualização da tela | `setState` |
-| Lista | `ListView.builder`, em `TelaAlimentos` |
-| Arrastar para excluir | `Dismissible` |
-| Regra das cores e dos ícones | `diasRestantes`, `cor` e `icone`, na classe `Alimento` |
-
-
-## Limitações
-
-- Os dados ficam só em memória e se perdem ao fechar o app.
-- O login é de demonstração e não confere usuário nem senha.
-- Os nomes dos meses no calendário aparecem em inglês.
-- App testado apenas pelo DartPad
-
